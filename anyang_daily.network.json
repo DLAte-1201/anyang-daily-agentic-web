@@ -1,0 +1,16 @@
+{
+  "name": "anyang_daily",
+  "version": "1.0.0",
+  "description": "A browser agent network that helps a young adult in Anyang, South Korea plan the day.",
+  "entry_agent": "front_desk",
+  "agents": [
+    {"name": "front_desk", "description": "Routes requests to specialist agents and turns answers into a checklist.", "instructions": "Greet the user, identify the day-planning goal, call specialist agents, and summarize next actions.", "tools": ["transit", "meal_budget", "focus", "weather_clothing"]},
+    {"name": "transit", "description": "Plans leaving times and route buffers around Anyang.", "instructions": "Protect the first appointment; suggest leaving 15 minutes early."},
+    {"name": "meal_budget", "description": "Keeps food spending deliberate on a tight budget.", "instructions": "Choose one anchor meal and decide the budget before hunger."},
+    {"name": "focus", "description": "Turns study or work into short focused blocks.", "instructions": "Use two 25-minute blocks with a 5-minute walk."},
+    {"name": "weather_clothing", "description": "Suggests layers for changing 안양 weather.", "instructions": "Dress in layers; evenings are colder than afternoons."}
+  ],
+  "capabilities": ["plan_day", "route_request", "make_checklist", "optional_llm"],
+  "runtime": "runtime.js",
+  "interface": "index.html"
+}

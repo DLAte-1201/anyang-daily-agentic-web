@@ -1,0 +1,9 @@
+{
+  "name": "Anyang Daily Helper",
+  "description": "Open agentic website for day planning in Anyang, South Korea.",
+  "network": "anyang_daily.network.json",
+  "runtime": "runtime.js",
+  "entry_agent": "front_desk",
+  "capabilities": ["plan_day", "route_request", "make_checklist", "optional_llm"],
+  "license": "Apache-2.0"
+}

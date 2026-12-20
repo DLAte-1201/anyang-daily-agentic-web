@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><title>Demo recorder</title>
+<body style="font-family:system-ui;background:#0f172a;color:#fff;text-align:center">
+<h1>Anyang Daily Helper — demo</h1><canvas id=c width=1280 height=720 style="width:96%;background:#14532d"></canvas><br><button id=b style="font-size:24px;padding:12px 24px">Record 40s demo</button><p id=s></p>
+<script>
+const x=c.getContext('2d');
+const scenes=[
+['Anyang Daily Helper','Hi, I built an open agentic website for daily life in Anyang.'],
+['The problem','A young adult juggles classes, transit, meals, weather and focus.'],
+['Agent network','A front desk routes requests to transit, meal-budget, focus and clothing agents.'],
+['Live in the browser','Ask: classes, tight budget, focused evening. The network answers and makes a checklist.'],
+['Open for other agents','agent-manifest.json and anyang_daily.network.json describe the network. runtime.js runs it.'],
+['Optional LLM','Bring your own key. It stays in your browser. Offline agents work without one.'],
+['Thank you','Anyang Daily Helper — small agents, one calmer day.']];
+function wrap(t,y){const w=t.split(' ');let line='',yy=y;for(const word of w){if((line+' '+word).length>58){x.fillText(line,640,yy);yy+=44;line=word;}else line=line?line+' '+word:word;}x.fillText(line,640,yy);}
+function draw(i){x.fillStyle='#14532d';x.fillRect(0,0,1280,720);x.fillStyle='#0ea5e9';x.fillRect(0,0,1280,150);x.textAlign='center';x.fillStyle='#fff';x.font='bold 54px system-ui';x.fillText(scenes[i][0],640,95);x.font='36px system-ui';wrap(scenes[i][1],300);x.font='28px system-ui';x.fillText('dlate-1201.github.io/anyang-daily-agentic-web',640,650);}
+draw(0);
+b.onclick=()=>{const stream=c.captureStream(30);const rec=new MediaRecorder(stream,{mimeType:'video/webm'});const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));a.download='anyang-daily-demo.webm';a.textContent='Download demo video';a.style.color='#7dd3fc';a.style.fontSize='28px';document.body.appendChild(a);s.textContent='Done';};rec.start();let i=0;draw(0);const t=setInterval(()=>{i++;if(i>=scenes.length){clearInterval(t);rec.stop();}else draw(i);},5500);s.textContent='Recording…';};
+</script>
